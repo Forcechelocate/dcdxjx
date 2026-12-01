@@ -1,0 +1,25 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "financial-volatility-forecasting"
+version = "0.1.0"
+description = "One-day variance forecasts for US and Indian equity indices"
+authors = [{name = "Samved Jain"}]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy", "pandas>=2", "matplotlib", "seaborn", "arch",
+    "scikit-learn", "yfinance>=0.2.54"
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+notebook = ["jupyter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
